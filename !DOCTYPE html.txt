@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlust — Discover the World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --clay: #C4714A; --terracotta: #D4522A; --forest: #2D4A3E;
+  --sky: #4A8FA8; --gold: #E8B84B; --ink: #1A1A2E;
+  --mist: #F0EBE1; --white: #FEFCF8; --shadow: rgba(26,26,46,0.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;line-height:1.6;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;}
+button{font-family:'DM Sans',sans-serif;cursor:pointer;}
+ul{list-style:none;}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(254,252,248,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(196,113,74,0.15);transition:all .3s;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--terracotta);letter-spacing:-1px;cursor:pointer;}
+.nav-logo span{color:var(--forest);}
+.nav-links{display:flex;gap:26px;}
+.nav-links a{color:var(--ink);font-size:.9rem;font-weight:500;opacity:.7;transition:all .2s;padding:4px 0;border-bottom:2px solid transparent;}
+.nav-links a:hover{opacity:1;color:var(--terracotta);border-bottom-color:var(--terracotta);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-cta{background:var(--terracotta);color:#fff;padding:10px 24px;border-radius:100px;border:none;font-size:.88rem;font-weight:600;transition:all .2s;}
+.nav-cta:hover{background:var(--clay);transform:translateY(-1px);box-shadow:0 4px 16px rgba(212,82,42,.35);}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:6px;border:none;background:none;}
+.hamburger span{width:24px;height:2px;background:var(--ink);border-radius:2px;display:block;transition:.3s;}
+.mobile-menu{display:none;position:fixed;top:65px;left:0;right:0;z-index:8999;background:var(--white);border-bottom:2px solid var(--mist);padding:20px 24px 28px;flex-direction:column;gap:4px;box-shadow:0 8px 32px var(--shadow);}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--ink);font-size:1rem;font-weight:500;padding:12px 16px;border-radius:12px;transition:all .2s;}
+.mobile-menu a:hover{background:var(--mist);color:var(--terracotta);}
+.mob-cta{margin-top:12px;background:var(--terracotta);color:#fff;padding:14px;border-radius:12px;border:none;font-size:1rem;font-weight:700;text-align:center;}
+
+/* HERO */
+#home{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding-top:80px;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1C3A2E 0%,#162A24 45%,#0F1525 100%);z-index:0;}
+.hero-dots{position:absolute;inset:0;z-index:1;opacity:.06;background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:30px 30px;}
+.hero-glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(232,184,75,.12) 0%,transparent 70%);top:-100px;right:-100px;z-index:1;}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(232,184,75,.15);border:1px solid rgba(232,184,75,.35);color:var(--gold);padding:7px 18px;border-radius:100px;font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px;}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,5.2rem);font-weight:900;line-height:1.06;color:#fff;margin-bottom:24px;}
+.hero-h1 em{font-style:italic;color:var(--gold);}
+.hero-desc{color:rgba(255,255,255,.62);font-size:1.1rem;line-height:1.75;max-width:460px;margin-bottom:40px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;}
+.btn-pri{background:var(--gold);color:var(--ink);padding:14px 34px;border-radius:100px;border:none;font-weight:700;font-size:.95rem;transition:all .2s;}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,184,75,.45);}
+.btn-ghost{background:transparent;color:#fff;padding:14px 34px;border-radius:100px;font-weight:600;font-size:.95rem;border:1.5px solid rgba(255,255,255,.3);transition:all .2s;}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.09);}
+.hero-stats{display:flex;gap:40px;}
+.snum{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:900;color:var(--gold);line-height:1;}
+.slbl{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:4px;}
+.hero-visual{position:relative;}
+.card-stack{position:relative;height:500px;}
+.hc{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);}
+.hc:nth-child(1){width:270px;height:340px;top:0;right:30px;transform:rotate(3deg);}
+.hc:nth-child(2){width:215px;height:275px;bottom:30px;left:10px;transform:rotate(-2.5deg);}
+.hc:nth-child(3){width:175px;height:215px;top:70px;left:60px;transform:rotate(1.5deg);opacity:.7;}
+.hc img{width:100%;height:100%;object-fit:cover;}
+.hc-lbl{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-weight:600;font-size:.88rem;}
+
+/* SEARCH */
+.search-wrap{background:var(--white);padding:32px 48px;box-shadow:0 4px 40px var(--shadow);position:relative;z-index:10;}
+.sw-inner{max-width:1280px;margin:0 auto;}
+.sw-title{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--clay);margin-bottom:16px;}
+.sw-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;}
+.sg{display:flex;flex-direction:column;gap:6px;flex:1;min-width:150px;}
+.sg label{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:rgba(26,26,46,.45);}
+.sg input,.sg select{padding:12px 16px;border:1.5px solid rgba(196,113,74,.22);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.92rem;background:var(--mist);color:var(--ink);outline:none;transition:all .2s;appearance:none;-webkit-appearance:none;}
+.sg input:focus,.sg select:focus{border-color:var(--clay);box-shadow:0 0 0 3px rgba(196,113,74,.12);}
+.sw-go{background:var(--terracotta);color:#fff;padding:13px 32px;border-radius:12px;border:none;font-weight:700;font-size:.95rem;white-space:nowrap;transition:all .2s;}
+.sw-go:hover{background:var(--clay);transform:translateY(-1px);}
+.sw-reset{background:var(--mist);color:var(--ink);padding:13px 20px;border-radius:12px;border:1.5px solid rgba(196,113,74,.22);font-weight:600;font-size:.88rem;white-space:nowrap;transition:all .2s;}
+.sw-reset:hover{background:#e8dfd3;}
+
+/* SECTIONS */
+section{padding:96px 48px;}
+.sec-inner{max-width:1280px;margin:0 auto;}
+.sec-lbl{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:2.5px;color:var(--clay);margin-bottom:10px;}
+.sec-h{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:900;color:var(--ink);line-height:1.18;margin-bottom:14px;}
+.sec-sub{color:rgba(26,26,46,.52);font-size:1rem;line-height:1.75;max-width:540px;}
+.no-res{grid-column:1/-1;text-align:center;padding:60px 20px;color:rgba(26,26,46,.4);}
+.no-res .ni{font-size:3rem;margin-bottom:12px;}
+
+/* DESTINATIONS */
+#destinations{background:var(--mist);}
+.fpills{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 40px;}
+.fpill{padding:8px 22px;border-radius:100px;border:1.5px solid rgba(196,113,74,.28);background:transparent;font-size:.86rem;font-weight:500;color:var(--ink);transition:all .2s;}
+.fpill:hover,.fpill.active{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px;}
+.dcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px var(--shadow);transition:all .3s;}
+.dcard:hover{transform:translateY(-6px);box-shadow:0 20px 56px rgba(26,26,46,.16);}
+.dcard.hidden{display:none!important;}
+.dthumb{width:100%;height:220px;object-fit:cover;display:block;}
+.dbody{padding:24px;}
+.dreg{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--clay);margin-bottom:8px;}
+.dname{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:8px;color:var(--ink);}
+.ddesc{font-size:.87rem;color:rgba(26,26,46,.58);line-height:1.68;margin-bottom:16px;}
+.dmeta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.drating{display:flex;align-items:center;gap:5px;font-size:.85rem;font-weight:700;}
+.star{color:var(--gold);}
+.dprice{font-size:.8rem;background:rgba(45,74,62,.1);color:var(--forest);padding:4px 12px;border-radius:100px;font-weight:600;}
+.dbest{font-size:.77rem;color:rgba(26,26,46,.45);margin-top:6px;}
+.dxbtn{width:100%;margin-top:16px;padding:12px;background:var(--forest);color:#fff;border:none;border-radius:12px;font-weight:600;font-size:.92rem;transition:all .2s;}
+.dxbtn:hover{background:var(--terracotta);}
+
+/* HOTELS */
+#hotels{background:var(--white);}
+.hfrow{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 36px;align-items:center;}
+.hfsel{padding:10px 20px;border-radius:100px;border:1.5px solid rgba(196,113,74,.25);font-family:'DM Sans',sans-serif;font-size:.87rem;background:var(--mist);color:var(--ink);outline:none;transition:all .2s;appearance:none;-webkit-appearance:none;cursor:pointer;}
+.hfsel:focus{border-color:var(--clay);}
+.hotels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.hcard{background:var(--mist);border-radius:20px;overflow:hidden;transition:all .3s;box-shadow:0 2px 12px var(--shadow);}
+.hcard:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,26,46,.14);}
+.hcard.hidden{display:none!important;}
+.hbanner{width:100%;height:175px;display:flex;align-items:center;justify-content:center;font-size:4rem;}
+.hbody{padding:20px;}
+.hloc{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--clay);margin-bottom:6px;}
+.hbody h3{font-family:'Playfair Display',serif;font-size:1.12rem;font-weight:700;margin-bottom:10px;}
+.hfacs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.fpac{font-size:.7rem;background:rgba(45,74,62,.1);color:var(--forest);padding:3px 9px;border-radius:6px;font-weight:600;}
+.hdesc{font-size:.83rem;color:rgba(26,26,46,.58);line-height:1.65;margin-bottom:16px;}
+.hfoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.hprice{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;color:var(--terracotta);}
+.hprice small{font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:400;color:rgba(26,26,46,.4);}
+.hstars{color:var(--gold);font-size:.78rem;margin-top:2px;}
+.bkbtn{background:var(--forest);color:#fff;padding:9px 22px;border-radius:100px;border:none;font-size:.83rem;font-weight:600;transition:all .2s;}
+.bkbtn:hover{background:var(--terracotta);}
+
+/* TIPS */
+#tips{background:var(--forest);}
+#tips .sec-h{color:#fff;}
+#tips .sec-sub{color:rgba(255,255,255,.52);}
+#tips .sec-lbl{color:var(--gold);}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:40px;}
+.tcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;transition:all .2s;}
+.tcard:hover{background:rgba(255,255,255,.11);transform:translateY(-3px);}
+.tico{font-size:2.3rem;margin-bottom:16px;}
+.tcard h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.14rem;margin-bottom:10px;}
+.tcard p{color:rgba(255,255,255,.52);font-size:.86rem;line-height:1.7;}
+
+/* ABOUT */
+#about{background:var(--mist);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:16px;}
+.avis{position:relative;height:420px;}
+.avm{position:absolute;right:0;top:0;width:72%;height:320px;border-radius:20px;background:linear-gradient(135deg,var(--clay),var(--terracotta));display:flex;align-items:center;justify-content:center;font-size:5rem;box-shadow:0 16px 48px rgba(212,82,42,.28);}
+.avs{position:absolute;left:0;bottom:0;width:58%;height:250px;border-radius:20px;background:linear-gradient(135deg,var(--forest),var(--sky));display:flex;align-items:center;justify-content:center;font-size:4rem;box-shadow:0 16px 48px rgba(45,74,62,.3);}
+.atxt p{color:rgba(26,26,46,.64);font-size:.97rem;line-height:1.82;margin-bottom:18px;}
+.avals{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;}
+.avit{display:flex;gap:12px;align-items:flex-start;}
+.avico{width:38px;height:38px;border-radius:10px;background:rgba(196,113,74,.14);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.avit h4{font-size:.9rem;font-weight:700;margin-bottom:4px;}
+.avit p{font-size:.82rem;color:rgba(26,26,46,.52);line-height:1.55;}
+
+/* CONTACT */
+#contact{background:var(--white);}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px;align-items:flex-start;}
+.cinfo h3{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;margin-bottom:24px;}
+.citem{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;}
+.cico{width:46px;height:46px;border-radius:12px;background:rgba(196,113,74,.11);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;}
+.citem h4{font-size:.9rem;font-weight:700;margin-bottom:4px;}
+.citem p{font-size:.84rem;color:rgba(26,26,46,.55);line-height:1.55;}
+.cform{display:flex;flex-direction:column;gap:16px;}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fg{display:flex;flex-direction:column;gap:6px;}
+.fg label{font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:rgba(26,26,46,.45);}
+.fg input,.fg select,.fg textarea{padding:13px 16px;border:1.5px solid rgba(196,113,74,.2);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.92rem;background:var(--mist);color:var(--ink);outline:none;transition:all .2s;resize:vertical;appearance:none;-webkit-appearance:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--clay);box-shadow:0 0 0 3px rgba(196,113,74,.12);}
+.sbtn{background:var(--terracotta);color:#fff;padding:14px 36px;border-radius:12px;border:none;font-weight:700;font-size:1rem;transition:all .2s;align-self:flex-start;}
+.sbtn:hover{background:var(--clay);transform:translateY(-1px);box-shadow:0 6px 20px rgba(212,82,42,.3);}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.55);padding:64px 48px 32px;}
+.fw{max-width:1280px;margin:0 auto;}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.fbrand .nav-logo{display:inline-block;margin-bottom:16px;cursor:default;}
+.fbrand p{font-size:.87rem;line-height:1.72;}
+.fcol h4{color:#fff;font-size:.9rem;font-weight:700;margin-bottom:16px;}
+.fcol ul{display:flex;flex-direction:column;gap:10px;}
+.fcol ul a{color:rgba(255,255,255,.48);font-size:.87rem;transition:color .2s;}
+.fcol ul a:hover{color:#fff;}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;flex-wrap:wrap;gap:12px;}
+.socs{display:flex;gap:10px;}
+.soc{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;}
+.soc:hover{background:var(--terracotta);}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(26,26,46,.75);z-index:99000;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;}
+.modal-ov.open{display:flex;}
+.mbox{background:var(--white);border-radius:28px;max-width:920px;width:100%;overflow:hidden;animation:popUp .35s ease;margin:auto;}
+@keyframes popUp{from{opacity:0;transform:scale(.95) translateY(20px)}to{opacity:1;transform:none}}
+.mhero{position:relative;height:320px;}
+.mhero img{width:100%;height:100%;object-fit:cover;display:block;}
+.mov{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(15,21,37,.82));}
+.mht{position:absolute;bottom:24px;left:32px;color:#fff;}
+.mht h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;}
+.mht p{opacity:.7;margin-top:5px;font-size:.9rem;}
+.mclose{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);border:none;font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:var(--ink);}
+.mclose:hover{background:#fff;transform:rotate(90deg);}
+.mcont{padding:32px;}
+.mtabs{display:flex;gap:2px;border-bottom:2px solid var(--mist);margin-bottom:28px;overflow-x:auto;}
+.mtab{padding:10px 22px;border:none;background:transparent;font-size:.9rem;font-weight:600;color:rgba(26,26,46,.38);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap;}
+.mtab.active{color:var(--terracotta);border-bottom-color:var(--terracotta);}
+.mpanel{display:none;}
+.mpanel.active{display:block;}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.acard{background:var(--mist);border-radius:16px;padding:20px;border-left:4px solid var(--clay);}
+.atype{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--clay);background:rgba(196,113,74,.13);padding:2px 8px;border-radius:5px;margin-bottom:8px;}
+.acard h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:7px;}
+.acard p{font-size:.83rem;color:rgba(26,26,46,.58);line-height:1.65;}
+.mhlist{display:flex;flex-direction:column;gap:16px;}
+.mhcard{background:var(--mist);border-radius:16px;padding:20px;display:flex;gap:18px;align-items:flex-start;}
+.mhico{width:50px;height:50px;border-radius:12px;background:var(--forest);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;flex-shrink:0;}
+.mhi h4{font-weight:700;margin-bottom:5px;font-size:.97rem;}
+.mhm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px;}
+.mhp{font-size:.83rem;font-weight:700;color:var(--forest);background:rgba(45,74,62,.12);padding:3px 10px;border-radius:100px;}
+.mhtp{font-size:.72rem;background:rgba(74,143,168,.15);color:var(--sky);padding:2px 8px;border-radius:4px;font-weight:600;}
+.mhi p{font-size:.83rem;color:rgba(26,26,46,.57);line-height:1.62;}
+.mtgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.mtcard{background:var(--mist);border-radius:14px;padding:18px;}
+.mtcard h4{font-size:.92rem;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:8px;}
+.mtcard p{font-size:.83rem;color:rgba(26,26,46,.58);line-height:1.65;}
+.mapbox{width:100%;height:270px;background:linear-gradient(135deg,#1C3A2E 0%,#2D6E8A 100%);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;}
+.mapbox .mapi{font-size:3.5rem;}
+.mapbox strong{font-size:1rem;}
+.mapbox span{font-size:.83rem;opacity:.65;text-align:center;max-width:340px;}
+.mapbtn{margin-top:8px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.38);padding:10px 28px;border-radius:100px;font-size:.88rem;font-weight:600;transition:all .2s;}
+.mapbtn:hover{background:rgba(255,255,255,.28);}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;right:28px;z-index:999999;background:var(--forest);color:#fff;padding:14px 24px;border-radius:12px;font-size:.9rem;font-weight:500;box-shadow:0 8px 32px rgba(0,0,0,.25);transform:translateY(80px);opacity:0;transition:all .4s ease;pointer-events:none;max-width:360px;}
+#toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  #navbar{padding:14px 24px;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  section{padding:64px 24px;}
+  .search-wrap{padding:24px;}
+  .hero-inner{grid-template-columns:1fr;gap:24px;padding:0 24px;}
+  .hero-visual{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .avis{display:none;}
+  .cgrid{grid-template-columns:1fr;gap:40px;}
+  .fgrid{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:640px){
+  .hero-stats{gap:24px;}
+  .dest-grid,.hotels-grid,.tgrid{grid-template-columns:1fr;}
+  .agrid,.mtgrid,.fr2{grid-template-columns:1fr;}
+  .fgrid{grid-template-columns:1fr;}
+  .mbox{border-radius:18px;}
+  .mhero{height:230px;}
+  .mcont{padding:20px;}
+  .mhcard{flex-direction:column;}
+  .avals{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="goTo('home')">Wander<span>lust</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#hotels">Hotels</a></li>
+    <li><a href="#tips">Travel Tips</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cta" onclick="toast('Booking feature coming soon!')">Book Now</button>
+    <button class="hamburger" id="hambBtn" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#destinations" onclick="closeMenu()">Destinations</a>
+  <a href="#hotels" onclick="closeMenu()">Hotels</a>
+  <a href="#tips" onclick="closeMenu()">Travel Tips</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <button class="mob-cta" onclick="toast('Booking coming soon!');closeMenu()">Book Now</button>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Your Ultimate Travel Companion</div>
+      <h1 class="hero-h1">Explore the World's<br><em>Most Beautiful</em><br>Destinations</h1>
+      <p class="hero-desc">Curated travel guides, budget hotels, and insider tips for unforgettable journeys across India, Asia, Europe, the Americas, and beyond.</p>
+      <div class="hero-btns">
+        <button class="btn-pri" onclick="goTo('destinations')">Explore Destinations</button>
+        <button class="btn-ghost" onclick="goTo('tips')">Travel Tips</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="snum">7</div><div class="slbl">Destinations</div></div>
+        <div><div class="snum">35+</div><div class="slbl">Hotels</div></div>
+        <div><div class="snum">4.8★</div><div class="slbl">Avg Rating</div></div>
+        <div><div class="snum">Free</div><div class="slbl">To Use</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-stack">
+        <div class="hc"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500&q=80" alt="India"><div class="hc-lbl">Taj Mahal, India</div></div>
+        <div class="hc"><img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=400&q=80" alt="Tokyo"><div class="hc-lbl">Tokyo, Japan</div></div>
+        <div class="hc"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80" alt="Paris"><div class="hc-lbl">Paris, France</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="sw-inner">
+    <div class="sw-title">Find Your Perfect Trip</div>
+    <div class="sw-bar">
+      <div class="sg"><label>Search Destination</label><input type="text" id="stxt" placeholder="India, Tokyo, Paris…" oninput="runSearch()"></div>
+      <div class="sg"><label>Continent</label>
+        <select id="scont" onchange="runSearch()">
+          <option value="">All Continents</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Americas">Americas</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+      </div>
+      <div class="sg"><label>Budget</label>
+        <select id="sbudget" onchange="runSearch()">
+          <option value="">All Budgets</option>
+          <option value="budget">Budget (under $50)</option>
+          <option value="mid">Mid-range ($50-$150)</option>
+          <option value="luxury">Luxury ($150+)</option>
+        </select>
+      </div>
+      <div class="sg"><label>Min Rating</label>
+        <select id="srating" onchange="runSearch()">
+          <option value="0">Any Rating</option>
+          <option value="4.5">4.5 and above</option>
+          <option value="4.0">4.0 and above</option>
+          <option value="3.5">3.5 and above</option>
+        </select>
+      </div>
+      <button class="sw-go" onclick="runSearch()">Search</button>
+      <button class="sw-reset" onclick="resetSearch()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="sec-inner">
+    <div class="sec-lbl reveal">Featured Destinations</div>
+    <h2 class="sec-h reveal">Handpicked Places to Visit</h2>
+    <p class="sec-sub reveal">From the temples of India to the streets of Paris — discover destinations that will leave you breathless.</p>
+    <div class="fpills reveal">
+      <button class="fpill active" data-c="all" onclick="pillFilter(this)">All Destinations</button>
+      <button class="fpill" data-c="Asia" onclick="pillFilter(this)">Asia</button>
+      <button class="fpill" data-c="Europe" onclick="pillFilter(this)">Europe</button>
+      <button class="fpill" data-c="Americas" onclick="pillFilter(this)">Americas</button>
+      <button class="fpill" data-c="Oceania" onclick="pillFilter(this)">Oceania</button>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section id="hotels">
+  <div class="sec-inner">
+    <div class="sec-lbl reveal">Accommodation</div>
+    <h2 class="sec-h reveal">Budget-Friendly Hotels</h2>
+    <p class="sec-sub reveal">Comfortable stays for every budget — rated and reviewed by real travellers worldwide.</p>
+    <div class="hfrow reveal">
+      <select class="hfsel" id="hlocf" onchange="filterHotels()">
+        <option value="">All Locations</option>
+        <option value="India">India</option>
+        <option value="Tokyo">Tokyo</option>
+        <option value="Paris">Paris</option>
+        <option value="Bali">Bali</option>
+        <option value="Rome">Rome</option>
+        <option value="New York City">New York City</option>
+        <option value="Sydney">Sydney</option>
+      </select>
+      <select class="hfsel" id="hpricef" onchange="filterHotels()">
+        <option value="">All Price Ranges</option>
+        <option value="budget">Under $50/night</option>
+        <option value="mid">$50-$150/night</option>
+        <option value="luxury">$150+/night</option>
+      </select>
+      <select class="hfsel" id="htypef" onchange="filterHotels()">
+        <option value="">All Types</option>
+        <option value="Hostel">Hostel</option>
+        <option value="Budget">Budget</option>
+        <option value="Boutique">Boutique</option>
+        <option value="Resort">Resort</option>
+        <option value="Luxury">Luxury</option>
+        <option value="Palace">Palace</option>
+        <option value="Villa">Villa</option>
+        <option value="Heritage">Heritage</option>
+      </select>
+    </div>
+    <div class="hotels-grid" id="hotelsGrid"></div>
+  </div>
+</section>
+
+<!-- TRAVEL TIPS -->
+<section id="tips">
+  <div class="sec-inner">
+    <div class="sec-lbl reveal">Expert Advice</div>
+    <h2 class="sec-h reveal">Essential Travel Tips</h2>
+    <p class="sec-sub reveal">Smart practical advice to make every journey smoother, safer, and more memorable.</p>
+    <div class="tgrid">
+      <div class="tcard reveal"><div class="tico">🎒</div><h3>Pack Light, Travel Far</h3><p>Use carry-on only to save on fees. Roll clothes instead of folding. Bring versatile layers for multiple climates. Packing cubes maximise space beautifully.</p></div>
+      <div class="tcard reveal"><div class="tico">💰</div><h3>Budget Like a Pro</h3><p>Book flights 6-8 weeks in advance. Use local ATMs instead of airport exchanges. Eat where locals eat — street food is often the most delicious and cheapest.</p></div>
+      <div class="tcard reveal"><div class="tico">🛡️</div><h3>Stay Safe Everywhere</h3><p>Always buy travel insurance. Keep digital copies of all documents. Share your itinerary with someone at home. Use hotel safes for passports and valuables.</p></div>
+      <div class="tcard reveal"><div class="tico">📱</div><h3>Tech for Travellers</h3><p>Download offline maps before you go. Get a local SIM or eSIM. Use translation apps with offline packs. Always carry a portable charger fully charged.</p></div>
+      <div class="tcard reveal"><div class="tico">🌿</div><h3>Travel Responsibly</h3><p>Respect local customs and dress codes. Carry a reusable water bottle. Support local businesses over chains. Leave no trace in natural environments.</p></div>
+      <div class="tcard reveal"><div class="tico">⏰</div><h3>Timing is Everything</h3><p>Visit popular sights at opening time to beat crowds. Shoulder seasons offer lower prices and better weather. Always check local public holiday calendars.</p></div>
+      <div class="tcard reveal"><div class="tico">🍽️</div><h3>Eat Like a Local</h3><p>Ask hotel staff where they personally eat lunch. Markets and street food stalls offer authentic flavours at a fraction of restaurant prices. Lunch menus beat dinner prices.</p></div>
+      <div class="tcard reveal"><div class="tico">🗣️</div><h3>Learn Basic Phrases</h3><p>Learning hello, thank you, and how much in the local language instantly creates goodwill. Locals appreciate the effort even if your pronunciation needs work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="avis"><div class="avm">🌍</div><div class="avs">✈️</div></div>
+      <div class="atxt">
+        <div class="sec-lbl reveal">About Wanderlust</div>
+        <h2 class="sec-h reveal">Born from a Passion for Discovery</h2>
+        <p class="reveal">Wanderlust was founded by a team of passionate travellers who believed great travel information should be accessible to everyone — whether backpacking on a shoestring or planning a luxury escape.</p>
+        <p class="reveal">We have personally explored every destination on this guide, verifying attractions, testing hotels, and connecting with locals to bring you the most authentic and up-to-date travel information available.</p>
+        <div class="avals reveal">
+          <div class="avit"><div class="avico">🎯</div><div><h4>Accuracy First</h4><p>All content is verified and regularly updated by our in-field contributors worldwide.</p></div></div>
+          <div class="avit"><div class="avico">❤️</div><div><h4>Community Driven</h4><p>Real reviews and tips from a global community of passionate travellers.</p></div></div>
+          <div class="avit"><div class="avico">🌱</div><div><h4>Sustainable Travel</h4><p>We promote responsible tourism that respects local cultures and ecosystems.</p></div></div>
+          <div class="avit"><div class="avico">💡</div><div><h4>Practical Advice</h4><p>No fluff — just actionable information that helps you plan better trips.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-inner">
+    <div class="sec-lbl reveal">Get in Touch</div>
+    <h2 class="sec-h reveal">We'd Love to Hear from You</h2>
+    <div class="cgrid">
+      <div class="cinfo reveal">
+        <h3>Let's Plan Your Next Adventure</h3>
+        <div class="citem"><div class="cico">📧</div><div><h4>Email Us</h4><p>hello@wanderlust.travel<br>We respond within 24 hours</p></div></div>
+        <div class="citem"><div class="cico">📞</div><div><h4>Call Us</h4><p>+1 (800) WANDER-1<br>Mon-Fri, 9 AM to 6 PM EST</p></div></div>
+        <div class="citem"><div class="cico">📍</div><div><h4>Global HQ</h4><p>120 Explorer Avenue, Suite 400<br>San Francisco, CA 94105, USA</p></div></div>
+        <div class="citem"><div class="cico">🇮🇳</div><div><h4>India Office</h4><p>45 MG Road, Connaught Place<br>New Delhi 110001, India</p></div></div>
+        <div class="citem"><div class="cico">🌐</div><div><h4>Follow Us</h4><p>@WanderlustGuide on Instagram, X, YouTube and TikTok</p></div></div>
+      </div>
+      <div class="reveal">
+        <form class="cform" onsubmit="submitForm(event)">
+          <div class="fr2">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="Jane" required></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Doe" required></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="jane@example.com" required></div>
+          <div class="fg"><label>Destination of Interest</label>
+            <select>
+              <option>India</option><option>Tokyo, Japan</option><option>Paris, France</option>
+              <option>Bali, Indonesia</option><option>Rome, Italy</option>
+              <option>New York City, USA</option><option>Sydney, Australia</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Subject</label>
+            <select>
+              <option>Travel Inquiry</option><option>Hotel Booking</option>
+              <option>Partnership Opportunity</option><option>Feedback</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Your Message</label><textarea rows="5" placeholder="Tell us about your dream trip…" required></textarea></div>
+          <button type="submit" class="sbtn">Send Message ✈️</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fw">
+    <div class="fgrid">
+      <div class="fbrand">
+        <div class="nav-logo">Wander<span>lust</span></div>
+        <p>Your trusted companion for discovering the world's most remarkable destinations. Travel smarter, explore deeper, live better.</p>
+      </div>
+      <div class="fcol"><h4>Destinations</h4><ul>
+        <li><a href="#destinations">India</a></li><li><a href="#destinations">Tokyo</a></li>
+        <li><a href="#destinations">Paris</a></li><li><a href="#destinations">Bali</a></li>
+        <li><a href="#destinations">Rome</a></li><li><a href="#destinations">New York</a></li>
+        <li><a href="#destinations">Sydney</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Explore</h4><ul>
+        <li><a href="#hotels">Hotels</a></li><li><a href="#tips">Travel Tips</a></li>
+        <li><a href="#about">About Us</a></li><li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Legal</h4><ul>
+        <li><a href="#" onclick="toast('Privacy Policy coming soon!');return false;">Privacy Policy</a></li>
+        <li><a href="#" onclick="toast('Terms of Use coming soon!');return false;">Terms of Use</a></li>
+        <li><a href="#" onclick="toast('Cookie Policy coming soon!');return false;">Cookie Policy</a></li>
+        <li><a href="#" onclick="toast('Sitemap coming soon!');return false;">Sitemap</a></li>
+      </ul></div>
+    </div>
+    <div class="fbot">
+      <span>2025 Wanderlust Travel Guide. All rights reserved.</span>
+      <div class="socs">
+        <a class="soc" href="#" onclick="toast('Instagram coming soon!');return false;">📸</a>
+        <a class="soc" href="#" onclick="toast('Twitter/X coming soon!');return false;">🐦</a>
+        <a class="soc" href="#" onclick="toast('YouTube coming soon!');return false;">▶️</a>
+        <a class="soc" href="#" onclick="toast('TikTok coming soon!');return false;">🎵</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modalOv">
+  <div class="mbox" id="mbox">
+    <div class="mhero">
+      <img id="mImg" src="" alt="Destination">
+      <div class="mov"></div>
+      <div class="mht"><h2 id="mTitle"></h2><p id="mSub"></p></div>
+      <button class="mclose" onclick="closeModal()">✕</button>
+    </div>
+    <div class="mcont">
+      <div class="mtabs">
+        <button class="mtab active" onclick="switchTab(this,'mA')">Attractions</button>
+        <button class="mtab" onclick="switchTab(this,'mH')">Hotels</button>
+        <button class="mtab" onclick="switchTab(this,'mT')">Local Tips</button>
+        <button class="mtab" onclick="switchTab(this,'mM')">Map</button>
+      </div>
+      <div class="mpanel active" id="mA"></div>
+      <div class="mpanel" id="mH"></div>
+      <div class="mpanel" id="mT"></div>
+      <div class="mpanel" id="mM"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ── DATA ── */
+var D = [
+  {id:1,name:"India",country:"India",continent:"Asia",region:"South Asia",rating:4.9,pr:"budget",pn:20,pl:"Rs500-Rs8000/night",bt:"October to March",
+   desc:"A land of ancient civilisations, majestic forts, vibrant festivals, sacred rivers, and unparalleled culinary diversity that overwhelms the senses in the best possible way.",
+   img:"https://images.unsplash.com/photo-1548013146-72479768bada?w=700&q=80",em:"🇮🇳",mq:"India",
+   attr:[
+     {n:"Taj Mahal, Agra",t:"UNESCO Site",d:"One of the Seven Wonders of the World built by Emperor Shah Jahan (1631-1653). Its white marble shifts from pink at dawn to brilliant white at noon and golden at dusk. Visit at sunrise for magical light and fewest crowds. Book tickets in advance."},
+     {n:"Varanasi Ghats",t:"Sacred Site",d:"The world's oldest living city on the banks of the Ganges. Watch the hypnotic Ganga Aarti ceremony each evening at Dashashwamedh Ghat. Over 84 ghats line the river where pilgrims bathe and perform rituals dating back 3,000 years."},
+     {n:"Jaipur — The Pink City",t:"Heritage City",d:"Rajasthan's capital is famous for its pink-painted havelis, bustling bazaars, and grand forts. Explore the Amber Fort, City Palace, Hawa Mahal (Palace of Winds), and the astronomical Jantar Mantar — all UNESCO World Heritage Sites."},
+     {n:"Kerala Backwaters",t:"Nature",d:"Cruise through 900km of interconnected lagoons and canals on a traditional houseboat (kettuvallam). Lush coconut palms, paddy fields, and village life unfold at a serene pace through God's Own Country in Southern India."},
+     {n:"Hampi Ruins",t:"UNESCO Site",d:"The surreal boulder-strewn landscape of the former Vijayanagara Empire (14th-16th century). Over 1,600 ruins spread across 26 sq km including the stunning Virupaksha Temple and the famous stone chariot at Vittala Temple."},
+     {n:"Ranthambore National Park",t:"Wildlife",d:"India's most famous tiger reserve with 70+ Bengal tigers roaming among dramatic ruins of the 10th-century Ranthambore Fort. One of the best places on Earth to see wild tigers in their natural habitat."}
+   ],
+   hotels:[
+     {n:"Zostel Jaipur",p:"$5-$15",pn:10,s:"★★★",t:"Hostel",d:"Vibrant backpacker hostel in the heart of the Pink City with rooftop cafe, cultural events, and guided walking tours. The best base for budget explorers of Rajasthan.",f:["Rooftop Cafe","Free WiFi","Lockers","Tours"]},
+     {n:"Treebo Trend Lotus",p:"$18-$35",pn:25,s:"★★★",t:"Budget",d:"Clean, well-managed budget hotel near Agra's main attractions. Excellent value with air-conditioned rooms, hot water, and helpful front desk staff who know the city.",f:["Free WiFi","AC","Room Service","24hr Desk"]},
+     {n:"Neemrana Fort Palace",p:"$80-$180",pn:120,s:"★★★★★",t:"Heritage",d:"A 15th-century Rajput fort converted into a stunning heritage hotel, 122km from Delhi. Flying fox zipline, pool carved into rock, and royal Rajasthani architecture throughout.",f:["Heritage Pool","Zipline","Restaurant","Spa"]},
+     {n:"The Leela Palace Udaipur",p:"$250-$500",pn:350,s:"★★★★★",t:"Luxury",d:"Set on the banks of Lake Pichola with breathtaking views of the City Palace. White marble interiors, private boat rides, and Michelin-quality dining in India's most romantic city.",f:["Lake Views","Pool","Spa","Fine Dining"]},
+     {n:"FabHotel Ganga View",p:"$20-$45",pn:30,s:"★★★",t:"Budget",d:"Charming budget hotel right on the Varanasi ghats — wake up to the sacred Ganges flowing outside your window. Ideal location for watching the evening Ganga Aarti ceremony.",f:["Ganga View","Free WiFi","Breakfast","Rooftop"]}
+   ],
+   tips:[
+     {i:"🚂",t:"Travel by Train",d:"India's rail network is vast and affordable. Book trains on the IRCTC website 60 days in advance. The 2AC and 3AC classes offer excellent value on long overnight journeys."},
+     {i:"🌶️",t:"Food Safety",d:"Eat freshly cooked street food from busy stalls — high turnover means fresh food. Avoid raw salads and unpeeled fruit. Always drink bottled or filtered water everywhere."},
+     {i:"👘",t:"Dress Modestly",d:"Cover shoulders and knees when visiting temples, mosques, gurudwaras, and religious sites. Carry a light scarf or shawl for this purpose — it is widely available for purchase."},
+     {i:"💸",t:"Bargain Smartly",d:"Bargaining is expected in markets and with rickshaws. Start at 50% of the quoted price and be friendly throughout — a genuine smile gets better results than aggression."}
+   ]
+  },
+  {id:2,name:"Tokyo",country:"Japan",continent:"Asia",region:"East Asia",rating:4.9,pr:"mid",pn:90,pl:"$80-$200/night",bt:"March-May and October-November",
+   desc:"A dazzling fusion of ancient tradition and cutting-edge modernity where neon-lit streets meet serene shrines and every alley hides a perfect bowl of ramen.",
+   img:"https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=700&q=80",em:"🇯🇵",mq:"Tokyo,Japan",
+   attr:[
+     {n:"Senso-ji Temple",t:"Temple",d:"Tokyo's oldest temple in Asakusa, dating to 628 AD. The iconic Kaminarimon gate and Nakamise shopping street lead to the main hall through clouds of incense smoke. Most beautiful at night or very early morning before crowds arrive."},
+     {n:"Shibuya Crossing",t:"Landmark",d:"The world's busiest pedestrian crossing with up to 3,000 people crossing simultaneously. Best viewed from the Starbucks observation window or Mag's Park observation deck above. The energy is electric at all hours."},
+     {n:"Meiji Jingu Shrine",t:"Shrine",d:"Dedicated to Emperor Meiji, this forest shrine offers peaceful walking paths through 170 acres of woodland right in the heart of the city. A perfect peaceful antidote to Tokyo's intense urban sensory overload."},
+     {n:"teamLab Borderless",t:"Digital Art",d:"A groundbreaking digital art museum featuring immersive ever-changing rooms of light and sound. One of the most visited museums in the world. Book tickets well in advance as it regularly sells out completely."},
+     {n:"Tsukiji Outer Market",t:"Food Market",d:"The outer market thrives with fresh seafood stalls, premium street food, and culinary tools. Best visited between 7 and 9 AM for the freshest sushi breakfast of your life at legendary market stalls."},
+     {n:"Harajuku and Takeshita Street",t:"Culture",d:"The epicentre of Tokyo's wild street fashion subcultures. A 350-metre pedestrian street packed with crepe stands, vintage shops, and cosplay boutiques. People-watching here is an unmissable sport."}
+   ],
+   hotels:[
+     {n:"Khaosan Tokyo Ninja",p:"$25-$40",pn:32,s:"★★★",t:"Hostel",d:"Fun ninja-themed hostel in Asakusa with capsule pods, manga library, and vibrant common areas. A great social hub for solo travellers with easy access to Senso-ji Temple.",f:["Free WiFi","Lockers","Bar","24hr Front"]},
+     {n:"Richmond Hotel Asakusa",p:"$70-$110",pn:90,s:"★★★★",t:"Business",d:"Well-located near Senso-ji with compact but smartly designed rooms, excellent breakfast buffet, and the attentive Japanese service standards that make every stay memorable.",f:["Free WiFi","Breakfast","Gym","Laundry"]},
+     {n:"Dormy Inn Shibuya",p:"$60-$95",pn:75,s:"★★★",t:"Business",d:"Popular chain hotel with a natural hot spring bath on the top floor. Famous for free ramen served at midnight from the lobby — a beloved Tokyo tradition for late-night returners.",f:["Onsen","Free WiFi","Sauna","Coin Laundry"]},
+     {n:"TRUNK Hotel Shibuya",p:"$180-$280",pn:220,s:"★★★★★",t:"Boutique",d:"Stylish social-concept hotel championing localism with a spectacular rooftop bar, farm-to-table restaurant, and genuine neighbourhood character. The coolest address in Tokyo.",f:["Rooftop Bar","Restaurant","Gym","Concierge"]},
+     {n:"APA Hotel Asakusabashi",p:"$45-$75",pn:55,s:"★★★",t:"Budget",d:"Clean and efficiently run with an excellent location near Akihabara. Perfect for budget-conscious travellers who want a private room in a safe, convenient, central neighbourhood.",f:["Free WiFi","Vending","ATM","24hr Desk"]}
+   ],
+   tips:[
+     {i:"🚇",t:"IC Card",d:"Get a Suica or Pasmo card at any train station. Works on all trains, buses, taxis, and convenience stores. Much cheaper and faster than buying individual tickets each time."},
+     {i:"🍜",t:"Eat Local",d:"Lunch at ramen or soba shops costs around 1,000 yen. Convenience store onigiri rice balls are surprisingly gourmet and cost under 200 yen — an essential Tokyo food experience."},
+     {i:"🈳",t:"Language Tips",d:"English is limited outside tourist areas. Download Google Translate with the Japanese offline language pack before arriving — the camera translation feature is genuinely magical."},
+     {i:"🙏",t:"Etiquette",d:"Be quiet on all public transport, avoid eating while walking, and always bow slightly when greeting people. These small gestures earn enormous goodwill from local Japanese people."}
+   ]
+  },
+  {id:3,name:"Paris",country:"France",continent:"Europe",region:"Western Europe",rating:4.8,pr:"luxury",pn:200,pl:"$120-$350/night",bt:"April-June and September-October",
+   desc:"The City of Light captivates with world-class art, haute cuisine, high fashion, and the kind of timeless romantic atmosphere that gets under your skin permanently.",
+   img:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700&q=80",em:"🇫🇷",mq:"Paris,France",
+   attr:[
+     {n:"Eiffel Tower",t:"Landmark",d:"Gustave Eiffel's iron masterpiece from 1889 towers 330m above the city. Book summit tickets weeks in advance. Best experienced at sunset from Champ de Mars with the nightly light show turning the whole city golden."},
+     {n:"The Louvre Museum",t:"Museum",d:"The world's largest art museum holds 380,000 objects including the Mona Lisa, Venus de Milo, and Winged Victory. Allocate at least half a day and book skip-the-line tickets online to avoid the enormous queues."},
+     {n:"Musée d'Orsay",t:"Museum",d:"Housed in a stunning Beaux-Arts railway station, this museum contains the finest Impressionist collection on Earth — Monet, Renoir, Degas, and Van Gogh originals everywhere. A must-visit even for non-art-lovers."},
+     {n:"Notre-Dame Cathedral",t:"Architecture",d:"Gothic masterpiece now fully restored and reopened after the devastating 2019 fire. Its rose windows, flying buttresses, and medieval stonework remain breathtaking. Book free timed-entry tickets in advance online."},
+     {n:"Montmartre and Sacre-Coeur",t:"Neighbourhood",d:"Cobblestone streets, artists' studios, and the gleaming white Sacre-Coeur basilica with panoramic city views. Visit at dawn before the tourist crowds descend. The artists' square Place du Tertre is lively at all hours."},
+     {n:"Palace of Versailles",t:"Palace",d:"Louis XIV's opulent royal palace 20km from Paris. The Hall of Mirrors, formal gardens, Marie Antoinette's Trianon, and the Grand Canal require a full day to explore properly. Book early entry to beat the crowds."}
+   ],
+   hotels:[
+     {n:"Generator Paris",p:"$30-$55",pn:42,s:"★★★",t:"Hostel",d:"Trendy design hostel near Canal Saint-Martin with a great rooftop bar, stylish dorms, and excellent private rooms at hostel prices. One of Europe's finest design hostels.",f:["Bar","Free WiFi","Lockers","24hr Desk"]},
+     {n:"Hotel des Grandes Ecoles",p:"$95-$150",pn:120,s:"★★★",t:"Boutique",d:"Charming family-run hotel in the Latin Quarter with a secret garden, antique furniture, and genuine old-Paris character that money and modernity cannot easily replicate.",f:["Garden","Free WiFi","Breakfast","Safe"]},
+     {n:"Hotel Fabric",p:"$160-$240",pn:200,s:"★★★★",t:"Boutique",d:"A 19th-century textile factory beautifully converted with industrial-chic design in the trendy Oberkampf neighbourhood. Excellent base for exploring the Marais and Canal Saint-Martin.",f:["Free WiFi","Bar","Gym","Concierge"]},
+     {n:"Hotel Plaza Athenee",p:"$800+",pn:800,s:"★★★★★",t:"Palace",d:"Legendary red-awning palace on Avenue Montaigne in Paris's fashion district. Alain Ducasse's three-Michelin-star restaurant and Dior Spa make this one of Europe's finest hotels.",f:["Spa","Fine Dining","Bar","Concierge"]},
+     {n:"BVJ Louvre Hostel",p:"$28-$45",pn:35,s:"★★",t:"Budget",d:"Unbeatable location just steps from the Louvre and Tuileries Garden. Clean dorms and basic private rooms for budget travellers who want the best Paris address for the least money.",f:["Free WiFi","Lockers","Breakfast","Common Room"]}
+   ],
+   tips:[
+     {i:"🎫",t:"Museum Pass",d:"The Paris Museum Pass gives unlimited access to 50+ museums. Worth every euro if you visit three or more sights per day — the savings add up remarkably quickly."},
+     {i:"🥐",t:"Local Breakfast",d:"Skip hotel breakfast — a fresh croissant and cafe au lait at a neighbourhood boulangerie costs around 3 euros and tastes infinitely better than any hotel buffet."},
+     {i:"🚇",t:"Metro Tips",d:"Buy a carnet of 10 tickets for good savings. The Navigo Decouverte weekly pass is the best value for stays of three days or more in Paris."},
+     {i:"⚠️",t:"Pickpockets",d:"Stay alert near the Eiffel Tower and on metro Line 1. Keep bags in front of you and never accept petition clipboards from strangers — these are very common tourist scams."}
+   ]
+  },
+  {id:4,name:"Bali",country:"Indonesia",continent:"Asia",region:"Southeast Asia",rating:4.8,pr:"budget",pn:40,pl:"$15-$80/night",bt:"April to October (Dry Season)",
+   desc:"A spiritual island paradise of terraced rice paddies, ancient Hindu temples, legendary surf breaks, world-class yoga retreats, and deeply moving healing ceremonies.",
+   img:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700&q=80",em:"🇮🇩",mq:"Bali,Indonesia",
+   attr:[
+     {n:"Uluwatu Temple",t:"Temple",d:"Perched dramatically on a 70-metre sea cliff, this 11th-century Balinese Hindu temple is sacred and stunning. The Kecak fire dance performed at sunset against the Indian Ocean backdrop is one of the world's great performances."},
+     {n:"Tegallalang Rice Terraces",t:"Nature",d:"UNESCO-protected cascading rice terraces sculpted over centuries using the traditional Subak irrigation system. Best visited at golden hour when the light filters through the bamboo groves creating magical atmosphere."},
+     {n:"Mount Batur Sunrise Trek",t:"Adventure",d:"A 2-hour pre-dawn hike to the 1,717m active volcano summit rewards with breathtaking sunrise views above the clouds over Lake Batur. One of Southeast Asia's most rewarding and accessible sunrise experiences."},
+     {n:"Ubud Monkey Forest",t:"Nature",d:"A sacred nature reserve home to over 700 long-tailed macaques living among ancient Hindu temples. Utterly charming but keep all valuables hidden — these monkeys are notorious and completely shameless thieves."},
+     {n:"Seminyak Beach",t:"Beach",d:"Bali's trendiest stretch of golden sand with world-class beach clubs, consistent intermediate surf breaks, and legendary Indian Ocean sunsets from iconic venues like Potato Head Beach Club."},
+     {n:"Tanah Lot Temple",t:"Temple",d:"An iconic sea temple balanced on an offshore rock accessible only at low tide. Most photographed at sunset when the ancient temple silhouettes against brilliant orange sky. Arrive one hour before sunset for the best position."}
+   ],
+   hotels:[
+     {n:"Puri Garden Hostel Ubud",p:"$8-$18",pn:12,s:"★★",t:"Hostel",d:"Lush tropical garden setting in Ubud with a pool, free breakfast included, and a wonderful community of budget travellers from around the world. Morning yoga sessions by the pool are magical.",f:["Pool","Free Breakfast","WiFi","Yoga"]},
+     {n:"Alaya Resort Ubud",p:"$75-$130",pn:100,s:"★★★★",t:"Resort",d:"Beautiful resort surrounded by working rice fields with an infinity pool, excellent spa treatments, and traditional Balinese cooking classes that guests rave about for years afterwards.",f:["Pool","Spa","Restaurant","Cooking Class"]},
+     {n:"Karma Kandara",p:"$300-$600",pn:400,s:"★★★★★",t:"Luxury",d:"Clifftop villas overlooking a private white-sand beach accessible by cable car. Private plunge pools, gourmet dining by the beach, and attentive butler service make this one of Bali's finest properties.",f:["Private Pool","Private Beach","Spa","Butler"]},
+     {n:"Batu Karang Lembongan",p:"$90-$180",pn:130,s:"★★★★",t:"Resort",d:"Set on the quiet Nusa Lembongan island with spectacular coral reef views. World-class diving at Manta Point is just 10 minutes away by boat. A beautiful escape from Bali's busier tourist areas.",f:["Pool","Diving","Restaurant","Free WiFi"]},
+     {n:"The Layar Seminyak",p:"$150-$250",pn:200,s:"★★★★★",t:"Villa",d:"Gorgeous private pool villas in Seminyak with personalised butler service, daily gourmet breakfast, and exceptional in-villa spa treatments. Everything you could want in Bali concentrated in one place.",f:["Private Pool","Spa","Butler","Airport Transfer"]}
+   ],
+   tips:[
+     {i:"🛵",t:"Rent a Scooter",d:"The best way to explore Bali's back roads and discover hidden temples. Costs $5-8 per day to rent. Always wear a helmet and carry your International Driving Permit with you at all times."},
+     {i:"🙏",t:"Temple Etiquette",d:"Wear a sarong and sash at all temples — these are usually provided free at the entrance gate. Women during menstruation are asked not to enter temple grounds as a matter of religious respect."},
+     {i:"💊",t:"Food Safety",d:"Drink only bottled or filtered water — this is absolutely essential. Bali Belly affects many visitors. Start your trip with simply cooked foods for the first two days while your body adjusts."},
+     {i:"💵",t:"Cash is King",d:"Many warungs, markets, and smaller temples only accept cash. Change money only at licensed money changers — never at street stalls offering suspiciously better rates, which are common scams."}
+   ]
+  },
+  {id:5,name:"Rome",country:"Italy",continent:"Europe",region:"Southern Europe",rating:4.7,pr:"mid",pn:100,pl:"$50-$180/night",bt:"April-May and September-October",
+   desc:"The Eternal City with 3,000 years of history where every piazza, ancient fountain, and cobblestone street forms a living breathing open-air museum unlike anywhere else on Earth.",
+   img:"https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=700&q=80",em:"🇮🇹",mq:"Rome,Italy",
+   attr:[
+     {n:"The Colosseum",t:"Ancient Ruins",d:"The world's greatest amphitheatre held 80,000 spectators for gladiatorial combat and wild animal hunts. Built between 70-80 AD. Book skip-the-line combo tickets online at least 2 weeks ahead — queues without them can exceed 3 hours."},
+     {n:"Vatican Museums and Sistine Chapel",t:"Museum",d:"Home to 54 galleries including Michelangelo's breathtaking ceiling fresco completed in 1512. The museums collectively hold the largest art collection in the world. Book timed entry months in advance as it sells out daily."},
+     {n:"Roman Forum and Palatine Hill",t:"Ancient Ruins",d:"The political heart of ancient Rome for over 1,000 years. Wander among ruins of temples, triumphal arches, and basilicas where Julius Caesar was cremated in 44 BC. Included in the Colosseum combination ticket."},
+     {n:"Trevi Fountain",t:"Landmark",d:"The world's most famous fountain completed in 1762 — toss a coin over your shoulder to ensure your return to Rome. Best visited at 6 AM before the daily crowd of 12,000 tourists descends upon this small piazza."},
+     {n:"Borghese Gallery",t:"Museum",d:"A jewel-box gallery holding Bernini's greatest sculptures alongside multiple Caravaggio masterpieces. Strictly enforced 2-hour timed entry means booking exactly 2 weeks ahead when the booking window first opens."},
+     {n:"The Pantheon",t:"Architecture",d:"The best-preserved ancient Roman building completed in 125 AD. Its concrete dome with the open oculus was the world's largest for 1,300 years. Now requires a pre-booked €5 ticket to enter this magnificent space."}
+   ],
+   hotels:[
+     {n:"The Yellow Hostel",p:"$22-$40",pn:30,s:"★★★",t:"Hostel",d:"Rome's most famous hostel steps from Termini Station. Legendary basement bar, nightly events, and a great social scene. The place where a generation of solo travellers discovered their love of Rome.",f:["Bar","Free WiFi","Lockers","Events"]},
+     {n:"Hotel Grifo",p:"$85-$130",pn:105,s:"★★★",t:"Boutique",d:"A family-run gem in the Monti neighbourhood with terracotta floors, exposed wooden beams, and quintessential Roman character. Superb access to the Colosseum and Roman Forum on foot.",f:["Free WiFi","Breakfast","Safe","Concierge"]},
+     {n:"Hotel Hassler Roma",p:"$500+",pn:500,s:"★★★★★",t:"Palace",d:"Grand hotel at the very top of the Spanish Steps with a panoramic rooftop restaurant and timelessly elegant rooms. A Roman institution serving distinguished guests since 1893.",f:["Spa","Fine Dining","Concierge","Rooftop"]},
+     {n:"Navona Colors Guesthouse",p:"$60-$100",pn:78,s:"★★★",t:"Guesthouse",d:"Stylish guesthouse just 60 metres from Piazza Navona and steps from the Pantheon. Bright spacious rooms with high ceilings and Roman character at a genuinely reasonable price.",f:["Free WiFi","Air Con","Kitchenette","Terrace"]},
+     {n:"Inn at the Roman Forum",p:"$180-$300",pn:240,s:"★★★★★",t:"Boutique",d:"Tucked behind an ancient basilica with stunning Roman Forum terrace views. Archaeological finds are literally built into the hotel walls creating one of Rome's most extraordinary stays.",f:["Forum Views","Free WiFi","Breakfast","Bar"]}
+   ],
+   tips:[
+     {i:"🎫",t:"Book Everything Ahead",d:"The Colosseum, Vatican, and Borghese Gallery all sell out daily without exception. Book online at least 2-4 weeks before arrival to avoid wasting entire precious days in queues."},
+     {i:"🍕",t:"Eat Away from Sights",d:"Avoid any restaurant with photos on the menu near major sights. Walk just 2-3 streets away to find authentic Roman trattorias with dramatically better food at substantially lower prices."},
+     {i:"💧",t:"Free Water Fountains",d:"Rome has over 2,500 free drinking fountains called nasoni throughout the city with excellent clean tap water. Carry a reusable bottle and save considerable money on drinks throughout your visit."},
+     {i:"👟",t:"Wear Proper Shoes",d:"Rome's cobblestone streets are beautiful but brutally hard on feet. Pack properly cushioned walking shoes without exception — you will easily cover 15,000 or more steps every single day."}
+   ]
+  },
+  {id:6,name:"New York City",country:"USA",continent:"Americas",region:"North America",rating:4.7,pr:"luxury",pn:200,pl:"$100-$400/night",bt:"April-June and September-November",
+   desc:"The city that never sleeps — an electric megalopolis of iconic skylines, world-class culture, legendary food scenes, and the kind of relentless electric energy found nowhere else.",
+   img:"https://images.unsplash.com/photo-1534430480872-3498386e7856?w=700&q=80",em:"🇺🇸",mq:"New+York+City,USA",
+   attr:[
+     {n:"Central Park",t:"Park",d:"843 acres of meticulously designed parkland in Manhattan's heart. Row on the Lake, picnic at Sheep Meadow, visit the Metropolitan Museum or Belvedere Castle. Free and open 365 days a year, magnificent in every season."},
+     {n:"The Metropolitan Museum of Art",t:"Museum",d:"One of the world's great museums spanning 5,000 years of art across 2 million square feet. The Egyptian Temple of Dendur, armour gallery, and rooftop sculpture garden are highlights. Pay-what-you-wish entry policy."},
+     {n:"Statue of Liberty and Ellis Island",t:"Landmark",d:"America's most iconic symbol gifted by France in 1886. Book crown access months ahead. Ellis Island's immigration museum movingly documents the 12 million people who arrived seeking a new life in America."},
+     {n:"Times Square",t:"Landmark",d:"The Crossroads of the World — overwhelming, chaotic, and magnificent with 350,000 daily visitors. Go at 10 PM when the neon signs are at their most dazzling. Beware costumed characters who charge for photos."},
+     {n:"Brooklyn Bridge",t:"Architecture",d:"Walk the 1.1-mile pedestrian path of this 1883 Gothic-towered suspension bridge for spectacular Manhattan skyline views. Best at golden hour. Start from the Brooklyn side for the most photogenic perspective."},
+     {n:"The High Line",t:"Park",d:"An elevated linear park built on a disused 1930s railway track running 1.45 miles through the Meatpacking District and Chelsea. Outstanding contemporary art installations and genuinely surprising city views throughout."}
+   ],
+   hotels:[
+     {n:"HI NYC Hostel",p:"$45-$75",pn:58,s:"★★★",t:"Hostel",d:"The largest hostel in North America on the Upper West Side. Clean and well-run with a lovely rooftop garden and a genuinely diverse community of travellers from absolutely every country.",f:["Rooftop Garden","Free WiFi","Lockers","Cafe"]},
+     {n:"The Jane Hotel",p:"$100-$160",pn:130,s:"★★★",t:"Boutique",d:"Historic West Village hotel in a 1908 sailors' home with tiny but perfectly designed cabin rooms. The legendary speakeasy-style bar downstairs is worth visiting even without staying here.",f:["Bar","Free WiFi","Ballroom","24hr Desk"]},
+     {n:"The Standard High Line",p:"$250-$450",pn:340,s:"★★★★★",t:"Boutique",d:"Perched directly over the High Line with floor-to-ceiling windows, excellent food and bar scene, vibrant nightlife, and stunning Hudson River views visible from every single room.",f:["Bar","Restaurant","Gym","Spa"]},
+     {n:"Pod 51 Hotel",p:"$90-$140",pn:115,s:"★★★",t:"Budget",d:"Smart design hotel in Midtown East with compact but cleverly designed rooms and a brilliant rooftop bar. Offers the best budget-to-location ratio of any hotel in Manhattan.",f:["Rooftop Bar","Free WiFi","Safe","24hr Desk"]},
+     {n:"The Plaza Hotel",p:"$700+",pn:700,s:"★★★★★",t:"Palace",d:"The legendary Grand Dame of Fifth Avenue since 1907. If you cannot afford to stay, at least have Afternoon Tea in the Palm Court — a quintessential New York City experience.",f:["Spa","Fine Dining","Concierge","Fitness"]}
+   ],
+   tips:[
+     {i:"🚇",t:"24-Hour Subway",d:"The NYC subway runs 24 hours every day and is the fastest way around the city. Get an OMNY contactless card or pay by tap. Avoid taxis in Midtown Manhattan during any rush hour period."},
+     {i:"🗽",t:"Free Attractions",d:"Central Park, the High Line, Staten Island Ferry (free Statue of Liberty views), and most Chelsea art galleries are completely free. New York does not have to be expensive."},
+     {i:"🍕",t:"Iconic NYC Food",d:"The $1 pizza slice is a New York rite of passage. For authentic Asian cuisine head to Flushing in Queens. For the world's best bagels, seek out Ess-a-Bagel in Midtown."},
+     {i:"🔒",t:"Stay Aware",d:"New York City is very safe overall but remain aware near Times Square and major tourist spots. Keep your phone stored in your pocket when you are not actively using it."}
+   ]
+  },
+  {id:7,name:"Sydney",country:"Australia",continent:"Oceania",region:"Australia-Pacific",rating:4.8,pr:"luxury",pn:160,pl:"$80-$300/night",bt:"September-November and March-May",
+   desc:"A sun-drenched harbour city combining the world's most iconic architecture with golden surf beaches and an infectiously laid-back outdoor culture that makes visitors want to stay forever.",
+   img:"https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=700&q=80",em:"🇦🇺",mq:"Sydney,Australia",
+   attr:[
+     {n:"Sydney Opera House",t:"Architecture",d:"Jorn Utzon's sculptural masterpiece on Bennelong Point is arguably the 20th century's most iconic building. Take the backstage tour for a fascinating insider look or catch a world-class performance in this UNESCO World Heritage building."},
+     {n:"Bondi Beach",t:"Beach",d:"Australia's most famous beach with golden sand, consistent surf, and a legendary café culture. Walk the 6km Bondi to Coogee coastal cliff walk for stunning ocean views and hidden rock pool swimming holes along the way."},
+     {n:"Sydney Harbour Bridge",t:"Architecture",d:"Climb the 1,332 steps to the 134-metre summit for spectacular 360-degree harbour panoramas — the world's highest bridge climb experience. Alternatively walk across the free pedestrian path for excellent views at no cost."},
+     {n:"Royal Botanic Garden",t:"Nature",d:"26 hectares of stunning gardens on Farm Cove established in 1816, home to thousands of fruit bats hanging from ancient Moreton Bay fig trees. Provides outstanding views of both the Opera House and Harbour Bridge."},
+     {n:"Taronga Zoo",t:"Wildlife",d:"World-class zoo with 4,000 native and exotic animals on a hillside overlooking the harbour. Meet koalas, see free-roaming kangaroos in the Australian Walkabout, and enjoy the Sky Safari cable car ride."},
+     {n:"Darling Harbour",t:"Culture",d:"A vibrant waterfront precinct with SEA LIFE Aquarium, WILD LIFE Sydney Zoo, the excellent Powerhouse Museum, and countless restaurants and bars overlooking beautiful gleaming harbour water."}
+   ],
+   hotels:[
+     {n:"Wake Up Sydney CBD",p:"$30-$55",pn:42,s:"★★★",t:"Hostel",d:"Australia's largest hostel right in the heart of the CBD. Rooftop bar, cinema room, and an amazing social atmosphere that has made it beloved by international travellers for many years.",f:["Bar","Cinema","Free WiFi","Lockers"]},
+     {n:"Ibis Sydney Barangaroo",p:"$90-$140",pn:115,s:"★★★",t:"Business",d:"Smart modern hotel steps from Wynyard Station with harbour glimpses and excellent public transport links connecting easily to all of Sydney's major tourist attractions.",f:["Free WiFi","Bar","Fitness","Concierge"]},
+     {n:"Ovolo Woolloomooloo",p:"$180-$300",pn:240,s:"★★★★★",t:"Boutique",d:"Converted 19th-century wool store wharf with stunning harbour views, a completely free minibar, free afternoon happy hour, and an excellent Italian restaurant beloved by locals.",f:["Free Minibar","Harbour View","Restaurant","Gym"]},
+     {n:"Park Hyatt Sydney",p:"$700+",pn:700,s:"★★★★★",t:"Luxury",d:"Sydney's finest hotel directly beneath the Harbour Bridge with Opera House-facing rooms and a rooftop pool that will permanently ruin all other pools for the rest of your life.",f:["Harbour Views","Pool","Spa","Fine Dining"]},
+     {n:"Sydney Harbour YHA",p:"$35-$65",pn:48,s:"★★★",t:"Hostel",d:"Magnificent harbourfront location in The Rocks historic district with a rooftop terrace and spectacular Opera House views. Widely considered to have the best hostel views in the entire southern hemisphere.",f:["Rooftop","Free WiFi","Kitchen","Tours"]}
+   ],
+   tips:[
+     {i:"🚌",t:"Opal Card",d:"Get an Opal card for all trains, buses, ferries, and light rail. The Manly Ferry is one of the world's great short ferry journeys — cheap, scenic, and genuinely spectacular throughout."},
+     {i:"☀️",t:"Sun Safety Critical",d:"Australian UV radiation is extreme even on overcast cloudy days. SPF 50+ sunscreen, a hat, and sunglasses are absolutely non-negotiable. The Australian slip slop slap rule exists for very good reason."},
+     {i:"🏄",t:"Swim Between Flags",d:"Always swim strictly between the red-and-yellow patrol flags at all beaches. Rip currents are powerful and dangerous. If caught in one, float calmly and signal clearly for the lifeguards."},
+     {i:"🦘",t:"Wildlife Awareness",d:"In coastal rock pools be aware of the tiny and extremely lethal blue-ringed octopus. In bush areas check for funnel-web spiders. Never touch any wildlife you are not familiar with."}
+   ]
+  }
+];
+
+/* flat hotels */
+var ALL_H = [];
+D.forEach(function(d){
+  d.hotels.forEach(function(h){
+    ALL_H.push({n:h.n,p:h.p,pn:h.pn,s:h.s,t:h.t,d:h.d,f:h.f,loc:d.name,em:d.em,pr:d.pr});
+  });
+});
+
+/* banner gradient per location */
+var BANNERS = {
+  India:'linear-gradient(135deg,#FF6B35,#F7931E)',
+  Tokyo:'linear-gradient(135deg,#C9184A,#FF4D6D)',
+  Paris:'linear-gradient(135deg,#2D6A4F,#40916C)',
+  Bali:'linear-gradient(135deg,#0077B6,#48CAE4)',
+  Rome:'linear-gradient(135deg,#8B5E3C,#C4714A)',
+  'New York City':'linear-gradient(135deg,#1A1A2E,#4A4A8A)',
+  Sydney:'linear-gradient(135deg,#0077B6,#00B4D8)'
+};
+
+/* ── RENDER DESTINATIONS ── */
+function renderDests(list){
+  var g=document.getElementById('destGrid');
+  if(!list||!list.length){
+    g.innerHTML='<div class="no-res"><div class="ni">🔍</div><p>No destinations match your filters. Try adjusting your search.</p></div>';
+    return;
+  }
+  g.innerHTML=list.map(function(d){
+    return '<div class="dcard reveal" data-id="'+d.id+'" data-continent="'+d.continent+'" data-pr="'+d.pr+'" data-rating="'+d.rating+'">'+
+      '<img class="dthumb" src="'+d.img+'" alt="'+d.name+'" loading="lazy">'+
+      '<div class="dbody">'+
+        '<div class="dreg">'+d.em+' '+d.continent+' · '+d.region+'</div>'+
+        '<h3 class="dname">'+d.name+', '+d.country+'</h3>'+
+        '<p class="ddesc">'+d.desc+'</p>'+
+        '<div class="dmeta">'+
+          '<div class="drating"><span class="star">★</span> '+d.rating+'</div>'+
+          '<div class="dprice">'+d.pl+'</div>'+
+        '</div>'+
+        '<div class="dbest">Best time: '+d.bt+'</div>'+
+        '<button class="dxbtn" onclick="openModal('+d.id+')">Explore '+d.name+'</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  attachReveal();
+}
+
+/* ── RENDER HOTELS ── */
+function renderHotels(list){
+  var g=document.getElementById('hotelsGrid');
+  if(!list||!list.length){
+    g.innerHTML='<div class="no-res"><div class="ni">🏨</div><p>No hotels match your filters. Try adjusting the criteria.</p></div>';
+    return;
+  }
+  g.innerHTML=list.map(function(h){
+    var bg=BANNERS[h.loc]||'linear-gradient(135deg,#2D4A3E,#4A8FA8)';
+    var safeN=h.n.replace(/'/g,'');
+    return '<div class="hcard reveal" data-loc="'+h.loc+'" data-type="'+h.t+'" data-pn="'+h.pn+'" data-pr="'+h.pr+'">'+
+      '<div class="hbanner" style="background:'+bg+'">'+h.em+'</div>'+
+      '<div class="hbody">'+
+        '<div class="hloc">'+h.loc+' · '+h.t+'</div>'+
+        '<h3>'+h.n+'</h3>'+
+        '<div class="hfacs">'+h.f.map(function(f){return '<span class="fpac">'+f+'</span>';}).join('')+'</div>'+
+        '<p class="hdesc">'+h.d+'</p>'+
+        '<div class="hfoot">'+
+          '<div><div class="hprice">'+h.p+'<small>/night</small></div><div class="hstars">'+h.s+'</div></div>'+
+          '<button class="bkbtn" onclick="toast(\'Booking for '+safeN+' coming soon!\')">Book Now</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  attachReveal();
+}
+
+/* ── FILTERS ── */
+function pillFilter(btn){
+  document.querySelectorAll('.fpill').forEach(function(p){p.classList.remove('active');});
+  btn.classList.add('active');
+  var c=btn.getAttribute('data-c');
+  document.querySelectorAll('.dcard').forEach(function(card){
+    card.classList.toggle('hidden',c!=='all'&&card.getAttribute('data-continent')!==c);
+  });
+}
+
+function runSearch(){
+  var txt=(document.getElementById('stxt').value||'').toLowerCase().trim();
+  var cont=document.getElementById('scont').value;
+  var bud=document.getElementById('sbudget').value;
+  var rat=parseFloat(document.getElementById('srating').value)||0;
+  var res=D.filter(function(d){
+    var mt=!txt||d.name.toLowerCase().indexOf(txt)!==-1||d.country.toLowerCase().indexOf(txt)!==-1||d.region.toLowerCase().indexOf(txt)!==-1;
+    var mc=!cont||d.continent===cont;
+    var mb=!bud||d.pr===bud;
+    var mr=d.rating>=rat;
+    return mt&&mc&&mb&&mr;
+  });
+  renderDests(res);
+  document.querySelectorAll('.fpill').forEach(function(p){p.classList.remove('active');});
+  document.querySelector('.fpill[data-c="all"]').classList.add('active');
+  if(res.length===0) toast('No destinations found. Try different filters.');
+  else if(txt||cont||bud||rat>0) toast('Showing '+res.length+' destination'+(res.length>1?'s':'')+' matching your search.');
+  goTo('destinations');
+}
+
+function resetSearch(){
+  document.getElementById('stxt').value='';
+  document.getElementById('scont').value='';
+  document.getElementById('sbudget').value='';
+  document.getElementById('srating').value='0';
+  renderDests(D);
+  document.querySelectorAll('.fpill').forEach(function(p){p.classList.remove('active');});
+  document.querySelector('.fpill[data-c="all"]').classList.add('active');
+  toast('Filters cleared — showing all destinations.');
+}
+
+function filterHotels(){
+  var loc=document.getElementById('hlocf').value;
+  var pr=document.getElementById('hpricef').value;
+  var tp=document.getElementById('htypef').value;
+  var res=ALL_H.filter(function(h){
+    var ml=!loc||h.loc===loc;
+    var mp=true;
+    if(pr==='budget') mp=h.pn<50;
+    else if(pr==='mid') mp=h.pn>=50&&h.pn<=150;
+    else if(pr==='luxury') mp=h.pn>150;
+    var mt=!tp||h.t===tp;
+    return ml&&mp&&mt;
+  });
+  renderHotels(res);
+}
+
+/* ── MODAL ── */
+function openModal(id){
+  var d=null;
+  for(var i=0;i<D.length;i++){if(D[i].id===id){d=D[i];break;}}
+  if(!d) return;
+
+  document.getElementById('mImg').src=d.img;
+  document.getElementById('mImg').alt=d.name;
+  document.getElementById('mTitle').textContent=d.em+' '+d.name+', '+d.country;
+  document.getElementById('mSub').textContent=d.continent+' — Best time: '+d.bt;
+
+  document.getElementById('mA').innerHTML=
+    '<p style="color:rgba(26,26,46,.55);font-size:.87rem;margin-bottom:20px;line-height:1.7;">'+d.desc+'</p>'+
+    '<div class="agrid">'+
+    d.attr.map(function(a){
+      return '<div class="acard"><div class="atype">'+a.t+'</div><h4>'+a.n+'</h4><p>'+a.d+'</p></div>';
+    }).join('')+'</div>';
+
+  document.getElementById('mH').innerHTML=
+    '<div class="mhlist">'+
+    d.hotels.map(function(h){
+      return '<div class="mhcard">'+
+        '<div class="mhico">🏨</div>'+
+        '<div class="mhi">'+
+          '<h4>'+h.n+'</h4>'+
+          '<div class="mhm">'+
+            '<span style="color:var(--gold);font-size:.82rem;">'+h.s+'</span>'+
+            '<span class="mhp">'+h.p+'/night</span>'+
+            '<span class="mhtp">'+h.t+'</span>'+
+          '</div>'+
+          '<p>'+h.d+'</p>'+
+          '<div class="hfacs" style="margin-top:8px;">'+h.f.map(function(f){return '<span class="fpac">'+f+'</span>';}).join('')+'</div>'+
+        '</div>'+
+      '</div>';
+    }).join('')+'</div>';
+
+  document.getElementById('mT').innerHTML=
+    '<div class="mtgrid">'+
+    d.tips.map(function(t){
+      return '<div class="mtcard"><h4>'+t.i+' '+t.t+'</h4><p>'+t.d+'</p></div>';
+    }).join('')+'</div>';
+
+  document.getElementById('mM').innerHTML=
+    '<div class="mapbox">'+
+      '<div class="mapi">🗺️</div>'+
+      '<strong>'+d.name+', '+d.country+'</strong>'+
+      '<span>Click below to open the full interactive map with street view and directions for '+d.name+'.</span>'+
+      '<button class="mapbtn" onclick="window.open(\'https://maps.google.com/?q='+d.mq+'\',\'_blank\')">Open in Google Maps</button>'+
+    '</div>';
+
+  /* reset tabs */
+  document.querySelectorAll('.mtab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.mpanel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.mtab')[0].classList.add('active');
+  document.getElementById('mA').classList.add('active');
+
+  document.getElementById('modalOv').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modalOv').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function switchTab(btn,panelId){
+  document.querySelectorAll('.mtab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.mpanel').forEach(function(p){p.classList.remove('active');});
+  btn.classList.add('active');
+  var p=document.getElementById(panelId);
+  if(p) p.classList.add('active');
+}
+
+/* close on backdrop click */
+document.getElementById('modalOv').addEventListener('click',function(e){
+  if(e.target===this) closeModal();
+});
+/* close on Escape */
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') closeModal();
+});
+
+/* ── NAV ── */
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+document.addEventListener('click',function(e){
+  var m=document.getElementById('mobileMenu');
+  var b=document.getElementById('hambBtn');
+  if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target)){
+    m.classList.remove('open');
+  }
+});
+
+/* ── SCROLL ── */
+function goTo(id){
+  var el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+
+/* ── TOAST ── */
+var tTimer=null;
+function toast(msg){
+  var el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  if(tTimer) clearTimeout(tTimer);
+  tTimer=setTimeout(function(){el.classList.remove('show');},3200);
+}
+
+/* ── CONTACT FORM ── */
+function submitForm(e){
+  e.preventDefault();
+  toast('Message sent! We will reply within 24 hours.');
+  e.target.reset();
+}
+
+/* ── REVEAL ANIMATION ── */
+var ro=null;
+function attachReveal(){
+  if(!ro){
+    ro=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting) e.target.classList.add('visible');
+      });
+    },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+  }
+  document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){ro.observe(el);});
+}
+
+/* ── INIT ── */
+renderDests(D);
+renderHotels(ALL_H);
+attachReveal();
+</script>
+</body>
+</html>
